@@ -21,7 +21,7 @@ Titanic-V1-API/
 | **Algorithm** | Logistic Regression (`StandardScaler` + L2 regularization) |
 | **Features (9)** | `Pclass`, `Sex`, `Age`, `Fare`, `FamilySize`, `IsAlone`, `Title_encoded`, `Embarked_Q`, `Embarked_S` |
 | **Preprocessing** | Title extraction from `Name`, group-median `Age` imputation by title, median `Fare` fallback |
-| **Validation Accuracy** | 81.01% |
+| **Validation Accuracy** | 81.01% (held-out validation split) |
 
 ## Tech Stack
 
@@ -34,25 +34,30 @@ Titanic-V1-API/
 ## How to Run Locally
 
 ### 1. Navigate to the project directory
+
 ```bash
 cd Titanic-V1-API
 ```
 
 ### 2. Activate your Conda environment and install dependencies
+
 ```bash
 conda activate mlenv
 pip install -r requirements.txt
 ```
 
 ### 3. Train the model (generates `artifacts/titanic_v1.joblib`)
+
 ```bash
 python train.py
 ```
 
 ### 4. Start the API server
+
 ```bash
 uvicorn app.main:app --reload
 ```
+
 Open `http://127.0.0.1:8000/docs` in your browser to test endpoints interactively.
 
 ---
@@ -60,14 +65,17 @@ Open `http://127.0.0.1:8000/docs` in your browser to test endpoints interactivel
 ## API Endpoints
 
 ### `GET /health`
+
 Verifies that the service is running and the serialized model artifact is loaded.
 
 ### `POST /predict`
+
 Takes passenger attributes and returns a binary survival prediction with probability.
 
 **Request:**
+
 ```bash
-curl -X POST "[http://127.0.0.1:8000/predict](http://127.0.0.1:8000/predict)" \
+curl -X POST "http://127.0.0.1:8000/predict" \
   -H "Content-Type: application/json" \
   -d '{
     "Pclass": 1,
@@ -82,6 +90,7 @@ curl -X POST "[http://127.0.0.1:8000/predict](http://127.0.0.1:8000/predict)" \
 ```
 
 **Response (`200 OK`):**
+
 ```json
 {
   "survived": false,
